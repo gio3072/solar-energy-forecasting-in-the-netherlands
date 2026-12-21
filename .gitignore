@@ -1,0 +1,15 @@
+# secrets
+.env
+
+# data (lokaal houden tot duidelijk is of delen mag)
+data/
+
+# modellen en Optuna-studies (lokaal, zie README)
+models/
+studies/
+
+# omgeving en cache
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
