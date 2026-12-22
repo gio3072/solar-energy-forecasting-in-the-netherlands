@@ -1,5 +1,4 @@
 # Herkomst: iCloud Drive, Master Data science/Thesis (oktober 2024). Niet opnieuw gedraaid voor de repo.
-# Zet ENTSOE_API_KEY in .env. De oorspronkelijke key is vervangen; vraag een nieuwe aan.
 
 # SOLAR ENTSO-E API 
 

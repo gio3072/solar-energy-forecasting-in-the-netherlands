@@ -81,8 +81,8 @@ At 1 hour, most models have an error a third to a half lower than the naive base
 ## Roadmap
 Known limitations I plan to fix, in this order:
 
-- [ ] Naive baseline fixed and added (done in the notebook, see Results)
-- [ ] API key moved out of the code into `.env`
+- [X] Naive baseline fixed and added (done in the notebook, see Results)
+- [X] API key moved out of the code into `.env`
 - [ ] "Same hour yesterday" baseline for the 12h and 24h horizons
 - [ ] Move the repeated functions into `src/` and add tests
 - [ ] Retrain script for LSTM, CNN-LSTM, GRU and XGBoost, with a fixed seed and saved models (on my homelab)
