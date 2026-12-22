@@ -1,0 +1,35 @@
+# Python 3.11 (thesis draaide op 3.11.4). Versies komen uit de conda-export van de thesis-omgeving.
+# scikit-learn staat op 1.5.2: zo zijn de opgeslagen GBT-modellen gemaakt. De thesis noemt 1.3.0 in Tabel 8.
+
+# Data
+numpy==1.24.4
+pandas==2.2.3
+scipy==1.14.1
+
+# Modellen
+scikit-learn==1.5.2
+xgboost==2.1.2
+tensorflow==2.16.2
+keras==3.7.0
+optuna==4.1.0
+joblib==1.2.0
+
+# Statistiek en tijdreeksen
+statsmodels==0.14.0
+sktime==0.34.0
+
+# Plots
+matplotlib==3.7.1
+seaborn==0.12.2
+plotly==5.9.0
+
+# Data ophalen (alleen scripts/01_solar_entsoe_api.py)
+entsoe-py==0.6.11
+requests==2.31.0
+python-dotenv==0.21.0
+
+# Staat in de importcel van de notebooks maar wordt niet gebruikt. Weg te halen samen met die import.
+keras-tuner==1.4.7
+
+# Notebooks draaien
+jupyterlab==4.2.5

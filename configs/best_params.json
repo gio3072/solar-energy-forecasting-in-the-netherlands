@@ -1,0 +1,333 @@
+{
+  "_meta": {
+    "aangemaakt": "2026-12-22",
+    "regel": "De geprinte regel 'Best parameters' in de opgeslagen notebook-output wint, want dat is wat het model destijds gebruikte. De Optuna-database is een controle. Zonder geprinte regel staat de database-waarde erin.",
+    "let_op": "Alle CNN-LSTM- en XGBoost-studies zijn leeg (0 trials); hun parameters komen alleen uit de output. XGBoost-uni verwijdert num_boost_round voor het fitten (zie Complete code cel 160)."
+  },
+  "multivariate": {
+    "gbt": {
+      "params": {
+        "n_estimators": 100,
+        "learning_rate": 0.11636612215507987,
+        "max_depth": 5,
+        "min_samples_split": 3,
+        "min_samples_leaf": 4,
+        "max_features": 0.6,
+        "subsample": 0.7909553441883818,
+        "loss": "absolute_error"
+      },
+      "bron": "complete_code cel 52, geprinte output",
+      "database": "optuna_gbt_study_multi_.db / studie Gbt_Optimization_Multi_V3 (46 trials klaar)",
+      "controle": "gelijk aan database"
+    },
+    "lstm": {
+      "params": {
+        "activation": "tanh",
+        "lstm_units": 128,
+        "num_lstm_layers": 2,
+        "dropout_rate": 0.2,
+        "learning_rate": 0.0017747731352317374,
+        "batch_size": 32,
+        "epochs": 41
+      },
+      "bron": "complete_code cel 62, geprinte output",
+      "database": "optuna_lstm_multi_2.db / studie lstm_optimization_multi_2 (50 trials klaar)",
+      "controle": "gelijk aan database"
+    },
+    "cnn_lstm": {
+      "params": {
+        "num_filters": 80,
+        "kernel_size": 5,
+        "pool_size": 4,
+        "lstm_units": 256,
+        "num_lstm_layers": 1,
+        "dropout_rate": 0.11337671028006355,
+        "dense_units": 64,
+        "learning_rate": 0.00041063998455139454,
+        "batch_size": 32,
+        "epochs": 42,
+        "activation": "tanh"
+      },
+      "bron": "complete_code cel 71, geprinte output",
+      "database": "optuna_cnn_lstm_multi.db: studie cnn_lstm_multi heeft 0 trials",
+      "controle": "database leeg of niet gevonden"
+    },
+    "xgboost": {
+      "params": {
+        "max_depth": 5,
+        "learning_rate": 0.05433784134658104,
+        "colsample_bytree": 0.5999851822701148,
+        "subsample": 0.8975491303317733,
+        "reg_alpha": 0.00644458204209828,
+        "reg_lambda": 1.5246291933555695e-06,
+        "min_child_weight": 7,
+        "num_boost_round": 749
+      },
+      "bron": "complete_code cel 79, geprinte output",
+      "database": "optuna_xgboost_multi_V2.db: studie xgboost_multi_V2 heeft 0 trials",
+      "controle": "database leeg of niet gevonden"
+    },
+    "gru": {
+      "params": {
+        "activation": "tanh",
+        "gru_units": 256,
+        "num_gru_layers": 2,
+        "dropout_rate": 0.2,
+        "learning_rate": 0.0017607846347336541,
+        "batch_size": 128,
+        "epochs": 38
+      },
+      "bron": "complete_code cel 81, geprinte output",
+      "database": "optuna_gru_multi.db / studie gru_multi (50 trials klaar)",
+      "controle": "gelijk aan database"
+    }
+  },
+  "univariate": {
+    "gbt": {
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.07565919800829964,
+        "max_depth": 7,
+        "min_samples_split": 11,
+        "min_samples_leaf": 5,
+        "max_features": 0.6,
+        "subsample": 0.8504801222991882,
+        "loss": "absolute_error"
+      },
+      "bron": "complete_code cel 135, geprinte output",
+      "database": "optuna_gbt_study_uni_.db / studie Gbt_Optimization_Uni (48 trials klaar)",
+      "controle": "gelijk aan database"
+    },
+    "lstm": {
+      "params": {
+        "activation": "tanh",
+        "lstm_units": 128,
+        "num_lstm_layers": 2,
+        "dropout_rate": 0.2,
+        "learning_rate": 0.0017747731352317374,
+        "batch_size": 32,
+        "epochs": 41
+      },
+      "bron": "complete_code cel 143, geprinte output",
+      "database": "optuna_lstm_uni.db / studie lstm_optimization_uni (77 trials klaar)",
+      "controle": "BUG IN ORIGINEEL: cel 143 gebruikt lstm_study (multivariaat) in plaats van lstm_study_uni",
+      "let_op": "Het univariate LSTM-model in de thesis (Tabel 5) is getraind met de parameters van de MULTIVARIATE studie (zelfde als multivariate.lstm). 'params' hieronder reproduceert de thesis-rij. 'params_beste_uni_studie' is wat de univariate Optuna-studie zelf als beste vond (trial 72, val-MAE 0.01901).",
+      "params_beste_uni_studie": {
+        "activation": "relu",
+        "lstm_units": 256,
+        "num_lstm_layers": 1,
+        "dropout_rate": 0.1,
+        "learning_rate": 0.003380300579922768,
+        "batch_size": 128,
+        "epochs": 31
+      }
+    },
+    "cnn_lstm": {
+      "params": {
+        "num_filters": 100,
+        "kernel_size": 9,
+        "pool_size": 4,
+        "lstm_units": 256,
+        "num_lstm_layers": 2,
+        "dropout_rate": 0.26742317603769894,
+        "dense_units": 256,
+        "learning_rate": 0.00303293609493665,
+        "batch_size": 32,
+        "epochs": 39,
+        "activation": "tanh"
+      },
+      "bron": "complete_code cel 151, geprinte output",
+      "database": "optuna_cnn_lstm_uni.db: studie cnn_lstm_uni heeft 0 trials",
+      "controle": "database leeg of niet gevonden"
+    },
+    "xgboost": {
+      "params": {
+        "max_depth": 5,
+        "learning_rate": 0.08036399694963056,
+        "colsample_bytree": 0.5858442756947387,
+        "subsample": 0.6847466109510734,
+        "reg_alpha": 4.608751554494688e-08,
+        "reg_lambda": 7.553738947521822e-06,
+        "min_child_weight": 6,
+        "num_boost_round": 588
+      },
+      "bron": "complete_code cel 160, geprinte output",
+      "database": "optuna_xgboost_uni.db: studie xgboost_uni heeft 0 trials",
+      "controle": "database leeg of niet gevonden"
+    },
+    "gru": {
+      "params": {
+        "activation": "tanh",
+        "gru_units": 256,
+        "num_gru_layers": 3,
+        "dropout_rate": 0.1,
+        "learning_rate": 0.00097424866894428,
+        "batch_size": 32,
+        "epochs": 33
+      },
+      "bron": "complete_code cel 161, geprinte output",
+      "database": "optuna_gru_uni.db / studie gru_uni (50 trials klaar)",
+      "controle": "gelijk aan database"
+    }
+  },
+  "daytime_multivariate": {
+    "gbt": {
+      "params": {
+        "n_estimators": 900,
+        "learning_rate": 0.10227721127062474,
+        "max_depth": 5,
+        "min_samples_split": 9,
+        "min_samples_leaf": 4,
+        "max_features": 0.6,
+        "subsample": 0.9253385937049848,
+        "loss": "absolute_error"
+      },
+      "bron": "daytime_only cel 41, geprinte output",
+      "database": "database of studienaam niet gevonden",
+      "controle": "database bevat later meer trials; huidige beste wijkt af van de geprinte parameters",
+      "let_op": "Geprinte parameters = wat destijds gebruikt is. De studie 'Gbt_Optimization_Daytime_Multi_V2' zit in optuna_gbt_study_daytime_multi.db (niet in de V2-database die cel 41 noemt). Het model zelf staat opgeslagen (final_gbt_model_daytime_multi.pkl), dus niet opnieuw trainen."
+    },
+    "lstm": {
+      "params": {
+        "activation": "tanh",
+        "lstm_units": 64,
+        "num_lstm_layers": 2,
+        "dropout_rate": 0.2,
+        "learning_rate": 0.0009427643645447956,
+        "batch_size": 32,
+        "epochs": 50
+      },
+      "bron": "daytime_only cel 46, Optuna-database (geen geprinte regel)",
+      "database": "optuna_lstm_daytime_multi_V2.db / studie lstm_optimization_daytime_multi_V2 (50 trials klaar)",
+      "controle": "-",
+      "let_op": "Geen geprinte regel in de output (er staat een mislukte trial 50 in het logboek); parameters komen uit de beste van 50 voltooide trials in de database."
+    },
+    "cnn_lstm": {
+      "params": {
+        "num_filters": 60,
+        "kernel_size": 5,
+        "pool_size": 4,
+        "lstm_units": 64,
+        "num_lstm_layers": 2,
+        "dropout_rate": 0.3106033121001811,
+        "dense_units": 32,
+        "learning_rate": 0.0019875930529183947,
+        "batch_size": 32,
+        "epochs": 48,
+        "activation": "tanh"
+      },
+      "bron": "daytime_only cel 52, geprinte output",
+      "database": "optuna_cnn_lstm_daytime_multi.db: studie cnn_lstm_daytime_multi heeft 0 trials",
+      "controle": "database leeg of niet gevonden",
+      "hardgecodeerd_in_cel_53": "gelijk aan geprinte output",
+      "params_cel_53": null
+    },
+    "xgboost": {
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.14924451233214517,
+        "colsample_bytree": 0.5750394840721763,
+        "subsample": 0.759342215138092,
+        "reg_alpha": 0.8800654762275999,
+        "reg_lambda": 1.1004478150042694e-05,
+        "min_child_weight": 5,
+        "n_estimators": 693
+      },
+      "bron": "daytime_only cel 57, geprinte output",
+      "database": "optuna_xgboost_daytime_multi_V2.db: studie xgboost_daytime_multi_V2 heeft 0 trials",
+      "controle": "database leeg of niet gevonden"
+    },
+    "gru": {
+      "params": {
+        "activation": "tanh",
+        "gru_units": 256,
+        "num_gru_layers": 3,
+        "dropout_rate": 0.1,
+        "learning_rate": 0.0018940216565533465,
+        "batch_size": 64,
+        "epochs": 35
+      },
+      "bron": "daytime_only cel 61, geprinte output",
+      "database": "optuna_gru_daytime_multi.db / studie gru_daytime_multi (100 trials klaar)",
+      "controle": "gelijk aan database"
+    }
+  },
+  "daytime_univariate": {
+    "gbt": {
+      "params": {
+        "n_estimators": 900,
+        "learning_rate": 0.0950985270709076,
+        "max_depth": 8,
+        "min_samples_split": 20,
+        "min_samples_leaf": 8,
+        "max_features": 0.6,
+        "subsample": 0.6742359477459631,
+        "loss": "absolute_error"
+      },
+      "bron": "daytime_only cel 72, geprinte output",
+      "database": "optuna_gbt_study_daytime_uni.db / studie Gbt_Optimization_Daytime_uni (49 trials klaar)",
+      "controle": "gelijk aan database"
+    },
+    "lstm": {
+      "params": {
+        "activation": "relu",
+        "lstm_units": 256,
+        "num_lstm_layers": 1,
+        "dropout_rate": 0.2,
+        "learning_rate": 0.002026085021832035,
+        "batch_size": 64,
+        "epochs": 49
+      },
+      "bron": "daytime_only cel 77, geprinte output",
+      "database": "optuna_lstm_daytime_uni.db / studie lstm_optimization_daytime_uni (50 trials klaar)",
+      "controle": "gelijk aan database"
+    },
+    "cnn_lstm": {
+      "params": {
+        "num_filters": 100,
+        "kernel_size": 5,
+        "pool_size": 4,
+        "lstm_units": 64,
+        "num_lstm_layers": 2,
+        "dropout_rate": 0.31306197896556354,
+        "dense_units": 128,
+        "learning_rate": 0.0069072646290554264,
+        "batch_size": 64,
+        "epochs": 39,
+        "activation": "relu"
+      },
+      "bron": "daytime_only cel 84, geprinte output",
+      "database": "optuna_cnn_lstm_uni.db: studie cnn_lstm_daytime_uni heeft 0 trials",
+      "controle": "database leeg of niet gevonden"
+    },
+    "xgboost": {
+      "params": {
+        "max_depth": 12,
+        "learning_rate": 0.14935288289058984,
+        "colsample_bytree": 0.5486109481761364,
+        "subsample": 0.8300852471336824,
+        "reg_alpha": 0.40587679185622094,
+        "reg_lambda": 0.019424318699229812,
+        "min_child_weight": 9,
+        "n_estimators": 757
+      },
+      "bron": "daytime_only cel 90, geprinte output",
+      "database": "optuna_xgboost_daytime_uni.db: studie xgboost_daytime_uni heeft 0 trials",
+      "controle": "database leeg of niet gevonden"
+    },
+    "gru": {
+      "params": {
+        "activation": "tanh",
+        "gru_units": 128,
+        "num_gru_layers": 3,
+        "dropout_rate": 0.2,
+        "learning_rate": 0.0010430927757072769,
+        "batch_size": 32,
+        "epochs": 49
+      },
+      "bron": "daytime_only cel 92, geprinte output",
+      "database": "optuna_gru_daytime_uni.db / studie gru_daytime_uni (50 trials klaar)",
+      "controle": "gelijk aan database"
+    }
+  }
+}
