@@ -33,3 +33,7 @@ keras-tuner==1.4.7
 
 # Notebooks draaien
 jupyterlab==4.2.5
+
+# Tests
+pytest==7.4.0
+

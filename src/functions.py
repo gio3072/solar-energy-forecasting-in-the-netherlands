@@ -1,6 +1,8 @@
-''' This script contains all the functions used across the notebooks.
-    Everuything required to run is in here.'''
+"""This script contains partial functions for running the complete code notebook"""
 
+import numpy as np
+import pandas as pd
+from sklearn.metrics import mean_absolute_error, mean_squared_error
 # Checking Nans and duplicates in each column
 def check_Nans_Dups(df_input):
 
@@ -77,37 +79,16 @@ def mean_absolute_percentage_error(y_true, y_pred):
     return np.mean(np.abs(percentage_error(np.asarray(y_true), np.asarray(y_pred)))) * 100
 
 # Calculating metrics regular
-def evaluate_model(model, X_data, y_data, data_label):
+def evaluate_model(model, X_data, y_data, scaler_y, data_label):
     # Voorspellingen maken
     y_pred = model.predict(X_data)
     
-    # Reshape de voorspellingen en daadwerkelijke waarden
-    y_pred = y_pred.reshape(-1, 1)
-    y_actual = y_data.reshape(-1, 1)
     
-    # Inverse schaal transformatie
-    y_pred_actual = scaler_y.inverse_transform(y_pred)
-    y_actual_actual = scaler_y.inverse_transform(y_actual)
-    
-    # Reverse log transformatie
-    y_pred_actual = np.exp(y_pred_actual)
-    y_actual_actual = np.exp(y_actual_actual)
-    
-    # Bereken evaluatie metriek
-    mae = mean_absolute_error(y_actual_actual, y_pred_actual)
-    rmse = np.sqrt(mean_squared_error(y_actual_actual, y_pred_actual))
-    mape = mean_absolute_percentage_error(y_actual_actual, y_pred_actual)
-    
-    # Resultaten printen
-    print(f'{data_label} MAE: {round(mae, 3)}')
-    print(f'{data_label} RMSE: {round(rmse, 3)}')
-    print(f'{data_label} MAPE: {round(mape * 100, 2)}%')
-    print()
-    
-    return mae, rmse, mape
+    return evaluate_predictions(y_pred, y_data, scaler_y, data_label)
+
 
 #Calculating metrics ensemble function
-def evaluate_predictions(y_pred, y_actual, data_label):
+def evaluate_predictions(y_pred, y_actual, scaler_y, data_label):
     # Reshape predictions and actual values
     y_pred = y_pred.reshape(-1, 1)
     y_actual = y_actual.reshape(-1, 1)
@@ -128,7 +109,7 @@ def evaluate_predictions(y_pred, y_actual, data_label):
     # Print results
     print(f'{data_label} MAE: {round(mae, 3)}')
     print(f'{data_label} RMSE: {round(rmse, 3)}')
-    print(f'{data_label} MAPE: {round(mape * 100, 2)}%')
+    print(f'{data_label} MAPE: {round(mape, 2)}%')
     print()
     
     return mae, rmse, mape
